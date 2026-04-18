@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Glow Studio — Salon premium di Jakarta. Haircut, treatment, creambath, nail care, dan facial. Booking mudah via WhatsApp.">
+<title>Glow Studio — Salon Premium Jakarta</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --accent:       #C9A96E;
+  --accent-light: #F5EDD8;
+  --accent-dark:  #9B7A42;
+  --bg:           #FAFAF8;
+  --bg-alt:       #F3EFE6;
+  --surface:      #FFFFFF;
+  --text:         #1A1A1A;
+  --muted:        #7A746C;
+  --border:       #E8E4DC;
+  --dark:         #181714;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  max-width: 430px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.a1 { animation: fadeUp .5s ease .05s both; }
+.a2 { animation: fadeUp .5s ease .18s both; }
+.a3 { animation: fadeUp .5s ease .30s both; }
+.a4 { animation: fadeUp .5s ease .42s both; }
+.a5 { animation: fadeUp .5s ease .54s both; }
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .07s; }
+.d2 { transition-delay: .14s; }
+.d3 { transition-delay: .21s; }
+.d4 { transition-delay: .28s; }
+
+.eyebrow {
+  display: flex; align-items: center; gap: 11px;
+  font-size: 11px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent);
+}
+.eyebrow::before {
+  content: ''; display: block; width: 26px; height: 1px;
+  background: var(--accent); flex-shrink: 0;
+}
+.section-h {
+  font-family: var(--font-display);
+  font-size: 33px; font-weight: 300; line-height: 1.12;
+  color: var(--text); margin-top: 10px;
+}
+.section-p { font-size: 14px; color: var(--muted); margin-top: 7px; line-height: 1.7; }
+
+.btn-gold {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; height: 56px; padding: 0 24px;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-body); font-size: 15px; font-weight: 500;
+  border: none; border-radius: var(--r-md); cursor: pointer;
+  transition: background .2s, transform .15s; text-decoration: none;
+}
+.btn-gold:active { background: var(--accent-dark); transform: scale(.985); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 500; color: var(--accent-dark);
+  background: none; border: none; cursor: pointer; padding: 0;
+}
+.wa-ico { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+#hdr {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; height: 58px;
+  background: rgba(250,250,248,.93);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.hdr-logo { font-family: var(--font-display); font-size: 20px; font-weight: 400; }
+.hdr-btn {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 15px; background: var(--accent); color: #fff;
+  font-size: 12.5px; font-weight: 500; border-radius: 40px;
+  transition: background .2s, transform .15s;
+}
+.hdr-btn:active { background: var(--accent-dark); transform: scale(.97); }
+.hdr-btn svg { width: 13px; height: 13px; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  position: relative;
+  height: clamp(340px, 90vw, 520px);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden; background: #140e08;
+}
+.hero-photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 30%;
+  opacity: .75;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20,14,8,.05) 0%,
+    rgba(20,14,8,.15) 35%,
+    rgba(20,14,8,.68) 68%,
+    rgba(20,14,8,.92) 100%
+  );
+}
+.hero-body {
+  position: relative; z-index: 2;
+  padding: 0 24px 40px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.hero-eyebrow { margin-bottom: 13px; }
+.hero-eyebrow .eyebrow {
+  color: rgba(245,237,216,.9);
+  justify-content: center;
+}
+.hero-eyebrow .eyebrow::before { background: rgba(245,237,216,.9); }
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: 50px; font-weight: 300;
+  line-height: 1.05; letter-spacing: -.01em; color: #fff;
+  text-align: center;
+}
+.hero-h1 em { font-style: italic; color: var(--accent-light); }
+
+.hero-sub {
+  font-size: 14.5px; color: rgba(255,255,255,.72);
+  margin-top: 11px; line-height: 1.65; max-width: 285px;
+  text-align: center;
+}
+.trust-row {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;
+  justify-content: center;
+}
+.trust-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.22);
+  color: rgba(255,255,255,.88);
+  font-size: 12px; font-weight: 500; border-radius: 40px;
+  backdrop-filter: blur(4px);
+}
+.hero-btns { margin-top: 22px; display: flex; flex-direction: column; gap: 11px; width: 100%; max-width: 320px; }
+.hero-btns .btn-ghost { color: rgba(255,255,255,.7); justify-content: center; }
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+#services {
+  padding: 56px 0;
+  background: var(--bg-alt);
+  position: relative;
+  overflow: hidden;
+}
+
+#services::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cg fill='none' stroke='%23C9A96E' stroke-width='1.2' opacity='0.28' stroke-linecap='round'%3E%3Ccircle cx='60' cy='45' r='8'/%3E%3Ccircle cx='80' cy='45' r='8'/%3E%3Cline x1='65' y1='52' x2='85' y2='38'/%3E%3Cline x1='65' y1='38' x2='85' y2='52'/%3E%3Crect x='140' y='30' width='40' height='14' rx='2'/%3E%3Cline x1='145' y1='44' x2='145' y2='54'/%3E%3Cline x1='152' y1='44' x2='152' y2='54'/%3E%3Cline x1='159' y1='44' x2='159' y2='54'/%3E%3Cline x1='166' y1='44' x2='166' y2='54'/%3E%3Cline x1='173' y1='44' x2='173' y2='54'/%3E%3Cellipse cx='280' cy='50' rx='16' ry='12'/%3E%3Cline x1='296' y1='50' x2='316' y2='50'/%3E%3Cline x1='280' y1='62' x2='280' y2='76'/%3E%3Ccircle cx='350' cy='55' r='14'/%3E%3Cline x1='350' y1='69' x2='350' y2='84'/%3E%3Cline x1='340' y1='84' x2='360' y2='84'/%3E%3Crect x='20' y='120' width='14' height='24' rx='3'/%3E%3Cline x1='34' y1='126' x2='44' y2='120'/%3E%3Cline x1='44' y1='120' x2='44' y2='130'/%3E%3Cline x1='90' y1='110' x2='110' y2='130'/%3E%3Cline x1='95' y1='110' x2='115' y2='130'/%3E%3Cline x1='160' y1='105' x2='200' y2='145'/%3E%3Ccircle cx='202' cy='147' r='4'/%3E%3Cpath d='M240 100 l4 8 l8 0 l-6 6 l2 8 l-8-4 l-8 4 l2-8 l-6-6 l8 0 z'/%3E%3Crect x='310' y='100' width='12' height='28' rx='3'/%3E%3Crect x='313' y='94' width='6' height='8' rx='1'/%3E%3Ccircle cx='370' cy='130' r='7'/%3E%3Ccircle cx='386' cy='130' r='7'/%3E%3Cline x1='374' y1='136' x2='390' y2='124'/%3E%3Cline x1='374' y1='124' x2='390' y2='136'/%3E%3Ccircle cx='50' cy='210' r='6'/%3E%3Ccircle cx='50' cy='196' r='5'/%3E%3Ccircle cx='62' cy='203' r='5'/%3E%3Ccircle cx='62' cy='217' r='5'/%3E%3Ccircle cx='50' cy='224' r='5'/%3E%3Ccircle cx='38' cy='217' r='5'/%3E%3Ccircle cx='38' cy='203' r='5'/%3E%3Crect x='100' y='190' width='8' height='30' rx='2'/%3E%3Cellipse cx='104' cy='186' rx='6' ry='8'/%3E%3Crect x='150' y='200' width='50' height='12' rx='2'/%3E%3Cline x1='155' y1='212' x2='155' y2='224'/%3E%3Cline x1='163' y1='212' x2='163' y2='224'/%3E%3Cline x1='171' y1='212' x2='171' y2='224'/%3E%3Cline x1='179' y1='212' x2='179' y2='224'/%3E%3Cline x1='187' y1='212' x2='187' y2='224'/%3E%3Ccircle cx='260' cy='200' r='18'/%3E%3Cline x1='260' y1='218' x2='260' y2='236'/%3E%3Cline x1='248' y1='236' x2='272' y2='236'/%3E%3Cellipse cx='340' cy='210' rx='14' ry='10'/%3E%3Cline x1='354' y1='210' x2='374' y2='210'/%3E%3Cline x1='340' y1='220' x2='340' y2='232'/%3E%3Crect x='20' y='300' width='12' height='32' rx='4'/%3E%3Cellipse cx='26' cy='298' rx='8' ry='4'/%3E%3Crect x='70' y='290' width='10' height='36' rx='2'/%3E%3Crect x='66' y='286' width='18' height='8' rx='1'/%3E%3Cpath d='M130 310 l3 6 l6 0 l-5 5 l2 6 l-6-3 l-6 3 l2-6 l-5-5 l6 0 z'/%3E%3Crect x='180' y='295' width='12' height='28' rx='3'/%3E%3Crect x='183' y='289' width='6' height='8' rx='1'/%3E%3Ccircle cx='250' cy='320' r='7'/%3E%3Ccircle cx='266' cy='320' r='7'/%3E%3Cline x1='254' y1='326' x2='270' y2='314'/%3E%3Cline x1='254' y1='314' x2='270' y2='326'/%3E%3Ccircle cx='320' cy='300' r='10'/%3E%3Ccircle cx='320' cy='300' r='5'/%3E%3Crect x='370' y='290' width='14' height='26' rx='3'/%3E%3Cline x1='384' y1='296' x2='396' y2='290'/%3E%3Cline x1='396' y1='290' x2='396' y2='302'/%3E%3Cline x1='100' y1='360' x2='120' y2='380'/%3E%3Cline x1='106' y1='360' x2='126' y2='380'/%3E%3Ccircle cx='220' cy='375' r='5'/%3E%3Ccircle cx='220' cy='364' r='4'/%3E%3Ccircle cx='230' cy='370' r='4'/%3E%3Ccircle cx='230' cy='381' r='4'/%3E%3Ccircle cx='220' cy='386' r='4'/%3E%3Ccircle cx='210' cy='381' r='4'/%3E%3Ccircle cx='210' cy='370' r='4'/%3E%3Crect x='290' y='360' width='46' height='12' rx='2'/%3E%3Cline x1='295' y1='372' x2='295' y2='384'/%3E%3Cline x1='303' y1='372' x2='303' y2='384'/%3E%3Cline x1='311' y1='372' x2='311' y2='384'/%3E%3Cline x1='319' y1='372' x2='319' y2='384'/%3E%3Cline x1='327' y1='372' x2='327' y2='384'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 400px 400px;
+  background-repeat: repeat;
+  pointer-events: none; z-index: 0;
+}
+
+.sec-hdr { margin-bottom: 22px; padding: 0 24px; position: relative; z-index: 1; text-align: center; }
+.sec-hdr .eyebrow { justify-content: center; }
+.sec-hdr .eyebrow::before { display: none; }
+.sec-hdr .section-h { text-align: center; }
+.sec-hdr .section-p { text-align: center; }
+
+.svc-tabs {
+  display: flex; gap: 8px;
+  overflow-x: auto; padding: 0 24px 2px;
+  scrollbar-width: none;
+  position: relative; z-index: 1;
+  margin-bottom: 20px;
+}
+.svc-tabs::-webkit-scrollbar { display: none; }
+.svc-tab {
+  flex-shrink: 0; padding: 7px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 40px; background: var(--surface);
+  font-size: 12.5px; font-weight: 500; color: var(--muted);
+  cursor: pointer; transition: all .22s; white-space: nowrap;
+}
+.svc-tab.active {
+  background: var(--accent); border-color: var(--accent);
+  color: #fff;
+}
+
+.svc-scroll-track {
+  display: flex; gap: 14px;
+  overflow-x: auto; padding: 4px 24px 18px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  position: relative; z-index: 1;
+}
+.svc-scroll-track::-webkit-scrollbar { display: none; }
+
+.svc-card {
+  flex-shrink: 0; width: 220px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  scroll-snap-align: start;
+  box-shadow: 0 2px 12px rgba(0,0,0,.05);
+  opacity: 0; transform: translateX(24px);
+  transition: opacity .4s ease, transform .4s ease, box-shadow .2s;
+}
+.svc-card.in { opacity: 1; transform: translateX(0); }
+.svc-card:active { box-shadow: 0 4px 20px rgba(201,169,110,.18); }
+
+.svc-card-img {
+  width: 100%; height: 140px; overflow: hidden; background: var(--accent-light);
+  position: relative;
+}
+.svc-card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .4s ease;
+}
+.svc-card:active .svc-card-img img { transform: scale(1.04); }
+
+.svc-card-body { padding: 14px 14px 16px; }
+.svc-card-name {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 400; color: var(--text); line-height: 1.2;
+}
+.svc-card-dur {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--muted); margin-top: 4px;
+}
+.svc-card-dur svg { width: 11px; height: 11px; flex-shrink: 0; }
+.svc-card-price { font-size: 14px; font-weight: 500; color: var(--accent); margin-top: 5px; }
+.svc-card-btn {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; height: 40px; margin-top: 13px;
+  background: var(--accent); color: #fff;
+  font-size: 13px; font-weight: 500; border-radius: var(--r-sm);
+  border: none; cursor: pointer;
+  transition: background .2s, transform .15s; text-decoration: none;
+}
+.svc-card-btn:active { background: var(--accent-dark); transform: scale(.975); }
+.svc-card-btn svg { width: 14px; height: 14px; }
+
+.svc-dots { display: flex; justify-content: center; gap: 6px; padding: 0 24px; margin-top: 4px; position: relative; z-index: 1; }
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--border); transition: background .3s, width .3s; cursor: pointer;
+}
+.dot.active { background: var(--accent); width: 18px; border-radius: 3px; }
+
+/* ============================================================
+   WHY US
+   ============================================================ */
+#why-us { padding: 56px 24px 52px; background: var(--bg); overflow: hidden; }
+
+.why-top { position: relative; margin-bottom: 36px; }
+.why-eyebrow { margin-bottom: 13px; }
+.why-h2 {
+  font-family: var(--font-display);
+  font-size: 42px; font-weight: 300; line-height: 1.08; color: var(--text);
+}
+.why-h2 span { display: block; font-style: italic; color: var(--accent); }
+.why-deco {
+  position: absolute; right: -6px; top: -4px;
+  width: 108px; height: 98px;
+  object-fit: cover; border-radius: 14px;
+  opacity: .9; pointer-events: none;
+}
+.why-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 22px 10px;
+}
+.why-item {
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center; gap: 7px;
+}
+.why-icon {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface);
+}
+.why-icon svg {
+  width: 19px; height: 19px;
+  stroke: var(--accent); fill: none;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.why-ititle {
+  font-family: var(--font-display);
+  font-size: 14.5px; font-weight: 400; color: var(--text); line-height: 1.2;
+}
+.why-idesc { font-size: 11px; color: var(--muted); line-height: 1.55; }
+
+/* ============================================================
+   TASK 2 — Rating Bar: Earthy Luxury (light, on-theme)
+   ============================================================ */
+.why-bar {
+  position: relative;
+  margin-top: 34px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border: 1px solid #E0D9CC;
+  padding: 0;
+}
+
+/* Gold top rule */
+.why-bar-topbar {
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+}
+
+/* Botanical watermark top-right */
+.why-bar::after {
+  content: '';
+  position: absolute;
+  right: -10px; top: -10px;
+  width: 120px; height: 120px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C9A96E' stroke-width='1' opacity='0.22' stroke-linecap='round'%3E%3Cellipse cx='60' cy='60' rx='40' ry='20' transform='rotate(30 60 60)'/%3E%3Cellipse cx='60' cy='60' rx='40' ry='20' transform='rotate(90 60 60)'/%3E%3Cellipse cx='60' cy='60' rx='40' ry='20' transform='rotate(150 60 60)'/%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3Cline x1='60' y1='20' x2='60' y2='100'/%3E%3Cline x1='20' y1='60' x2='100' y2='60'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Source label row */
+.why-bar-label {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 7px;
+  padding: 16px 22px 0;
+}
+.why-bar-label-icon {
+  width: 18px; height: 18px;
+  background: var(--surface);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.why-bar-label-icon svg {
+  width: 10px; height: 10px;
+  stroke: var(--accent); fill: none;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.why-bar-label-text {
+  font-size: 10px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent-dark);
+}
+
+/* Main content row */
+.why-bar-inner {
+  position: relative; z-index: 1;
+  display: flex; align-items: flex-start;
+  padding: 16px 22px 0; gap: 0;
+}
+
+/* Left: score column */
+.why-num-wrap {
+  flex-shrink: 0; width: 88px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.why-num {
+  font-family: var(--font-display);
+  font-size: 68px; font-weight: 300;
+  line-height: 1; color: var(--accent);
+  letter-spacing: -.02em; display: block;
+}
+.why-num-sub {
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 300;
+  color: #BDB49E; margin-top: -2px;
+  letter-spacing: .04em;
+}
+.why-stars-row {
+  display: flex; gap: 2.5px; margin-top: 8px;
+}
+.why-stars-row svg {
+  width: 9px; height: 9px; fill: var(--accent);
+}
+
+/* Vertical divider */
+.why-divider {
+  width: 1px; flex-shrink: 0;
+  align-self: stretch;
+  background: linear-gradient(to bottom, transparent, rgba(201,169,110,.35) 30%, rgba(201,169,110,.35) 70%, transparent);
+  margin: 4px 20px;
+}
+
+/* Right: quote column */
+.why-quote-wrap {
+  flex: 1;
+  display: flex; flex-direction: column; padding-top: 4px;
+}
+.why-open-quote {
+  font-family: var(--font-display);
+  font-size: 44px; font-weight: 300; font-style: italic;
+  color: var(--accent); opacity: .35;
+  line-height: .7; margin-bottom: 6px; display: block;
+}
+.why-quote {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 300; font-style: italic;
+  color: #3D3830; line-height: 1.6;
+}
+.why-quote-underline {
+  height: 1px; margin-top: 11px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  width: 0%; transition: width 1s ease .4s;
+}
+.why-bar.visible .why-quote-underline { width: 72%; }
+.why-quote-sig {
+  display: flex; align-items: center; gap: 7px; margin-top: 9px;
+}
+.why-quote-sig-line {
+  width: 18px; height: 1px; background: var(--accent); opacity: .6; flex-shrink: 0;
+}
+.why-quote-sig-text {
+  font-size: 11px; color: var(--muted); letter-spacing: .04em;
+}
+
+/* Corner ornament */
+.why-bar-ornament {
+  position: absolute;
+  bottom: 42px; left: 14px;
+  width: 40px; height: 40px;
+  opacity: .1; pointer-events: none; z-index: 0;
+}
+
+/* Bottom stat strip */
+.why-bar-footer {
+  position: relative; z-index: 1;
+  display: flex; align-items: stretch;
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.why-bar-stat {
+  flex: 1; padding: 12px 0;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.why-bar-stat + .why-bar-stat { border-left: 1px solid var(--border); }
+.why-bar-stat-num {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 400; color: #5C4D38;
+}
+.why-bar-stat-lbl {
+  font-size: 9px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+#testimonials {
+  padding: 56px 0 52px;
+  background: var(--bg-alt);
+  position: relative;
+  overflow: hidden;
+}
+
+#testimonials::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cg fill='none' stroke='%23C9A96E' stroke-width='1.2' opacity='0.22' stroke-linecap='round'%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Ccircle cx='40' cy='26' r='9'/%3E%3Ccircle cx='52' cy='33' r='9'/%3E%3Ccircle cx='52' cy='47' r='9'/%3E%3Ccircle cx='40' cy='54' r='9'/%3E%3Ccircle cx='28' cy='47' r='9'/%3E%3Ccircle cx='28' cy='33' r='9'/%3E%3Ccircle cx='120' cy='30' r='8'/%3E%3Ccircle cx='138' cy='30' r='8'/%3E%3Cline x1='125' y1='37' x2='143' y2='23'/%3E%3Cline x1='125' y1='23' x2='143' y2='37'/%3E%3Cpath d='M210 20 l4 8 l8 0 l-6 6 l2 8 l-8-4 l-8 4 l2-8 l-6-6 l8 0 z'/%3E%3Crect x='270' y='20' width='36' height='10' rx='2'/%3E%3Cline x1='275' y1='30' x2='275' y2='40'/%3E%3Cline x1='282' y1='30' x2='282' y2='40'/%3E%3Cline x1='289' y1='30' x2='289' y2='40'/%3E%3Cline x1='296' y1='30' x2='296' y2='40'/%3E%3Crect x='10' y='120' width='10' height='26' rx='3'/%3E%3Cline x1='20' y1='126' x2='30' y2='120'/%3E%3Cline x1='30' y1='120' x2='30' y2='132'/%3E%3Ccircle cx='90' cy='140' r='14'/%3E%3Cline x1='90' y1='154' x2='90' y2='168'/%3E%3Cline x1='80' y1='168' x2='100' y2='168'/%3E%3Cellipse cx='180' cy='140' rx='14' ry='10'/%3E%3Cline x1='194' y1='140' x2='212' y2='140'/%3E%3Cline x1='180' y1='150' x2='180' y2='162'/%3E%3Crect x='240' y='125' width='10' height='28' rx='3'/%3E%3Crect x='243' y='119' width='4' height='8' rx='1'/%3E%3Cpath d='M300 130 l3 6 l6 0 l-5 5 l2 6 l-6-3 l-6 3 l2-6 l-5-5 l6 0 z'/%3E%3Ccircle cx='40' cy='230' r='7'/%3E%3Ccircle cx='56' cy='230' r='7'/%3E%3Cline x1='44' y1='236' x2='60' y2='224'/%3E%3Cline x1='44' y1='224' x2='60' y2='236'/%3E%3Crect x='100' y='220' width='8' height='28' rx='2'/%3E%3Cellipse cx='104' cy='216' rx='6' ry='7'/%3E%3Ccircle cx='180' cy='240' r='5'/%3E%3Ccircle cx='180' cy='229' r='4'/%3E%3Ccircle cx='190' cy='235' r='4'/%3E%3Ccircle cx='190' cy='245' r='4'/%3E%3Ccircle cx='180' cy='251' r='4'/%3E%3Ccircle cx='170' cy='245' r='4'/%3E%3Ccircle cx='170' cy='235' r='4'/%3E%3Crect x='240' y='218' width='44' height='12' rx='2'/%3E%3Cline x1='245' y1='230' x2='245' y2='242'/%3E%3Cline x1='253' y1='230' x2='253' y2='242'/%3E%3Cline x1='261' y1='230' x2='261' y2='242'/%3E%3Cline x1='269' y1='230' x2='269' y2='242'/%3E%3Cline x1='277' y1='230' x2='277' y2='242'/%3E%3Cline x1='60' y1='300' x2='80' y2='320'/%3E%3Cline x1='66' y1='300' x2='86' y2='320'/%3E%3Cpath d='M150 310 l4 8 l8 0 l-6 6 l2 8 l-8-4 l-8 4 l2-8 l-6-6 l8 0 z'/%3E%3Ccircle cx='220' cy='310' r='10'/%3E%3Ccircle cx='220' cy='310' r='5'/%3E%3Crect x='270' y='296' width='10' height='24' rx='3'/%3E%3Crect x='273' y='290' width='4' height='8' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 320px 320px;
+  background-repeat: repeat;
+  pointer-events: none; z-index: 0;
+}
+
+.testi-hdr { padding: 0 24px; margin-bottom: 24px; position: relative; z-index: 1; text-align: center; }
+.testi-hdr .eyebrow { justify-content: center; }
+.testi-hdr .eyebrow::before { display: none; }
+.testi-hdr .section-h { text-align: center; }
+.testi-track {
+  display: flex; gap: 13px;
+  overflow-x: auto; padding: 4px 24px 14px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  position: relative; z-index: 1;
+}
+.testi-track::-webkit-scrollbar { display: none; }
+.testi-card {
+  flex-shrink: 0; width: 272px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 18px; scroll-snap-align: start;
+  display: flex; flex-direction: column;
+}
+.testi-stars { color: var(--accent); font-size: 12.5px; letter-spacing: 2px; margin-bottom: 11px; }
+.testi-quote {
+  font-family: var(--font-display);
+  font-size: 15.5px; font-weight: 300; font-style: italic;
+  line-height: 1.55; color: var(--text); flex: 1;
+}
+.testi-meta {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--border);
+}
+.testi-photo {
+  width: 36px; height: 36px; border-radius: 50%;
+  overflow: hidden; flex-shrink: 0;
+  border: 2px solid var(--accent-light);
+  background: var(--accent-light);
+}
+.testi-photo img { width: 100%; height: 100%; object-fit: cover; }
+.testi-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.testi-loc  { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.testi-dots { display: flex; justify-content: center; gap: 6px; padding: 0 24px; margin-top: 4px; position: relative; z-index: 1; }
+
+/* ============================================================
+   TASK 1 — CONTACT: left-aligned text, aligned with icons
+   ============================================================ */
+#contact {
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.contact-top {
+  padding: 52px 24px 36px;
+}
+.contact-eyebrow {
+  margin-bottom: 10px;
+  /* keep eyebrow left-aligned (default) */
+}
+.contact-h2 {
+  font-family: var(--font-display);
+  font-size: 38px; font-weight: 300; line-height: 1.1; color: var(--text);
+  margin-top: 8px;
+}
+.contact-h2 span { font-style: italic; color: var(--accent); }
+.contact-p {
+  font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.7;
+}
+
+.contact-info { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+
+/* TASK 1 FIX: left-aligned text + icon layout */
+.contact-info-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.contact-info-icon {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.contact-info-icon svg {
+  width: 16px; height: 16px;
+  stroke: var(--accent-dark); fill: none;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+/* Text block — left aligned, stacked label + value */
+.contact-info-text {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 1px; flex: 1;
+}
+.contact-info-label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .09em;
+  color: var(--muted); line-height: 1.2;
+}
+.contact-info-value {
+  font-size: 14px; font-weight: 500; color: var(--text);
+  line-height: 1.3;
+}
+.contact-info-value a { color: var(--text); }
+
+.contact-wa-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 56px; margin-top: 24px;
+  background: var(--accent); color: #fff;
+  font-size: 15px; font-weight: 500; border-radius: var(--r-md);
+  border: none; cursor: pointer; text-decoration: none;
+  transition: background .2s, transform .15s;
+}
+.contact-wa-btn:active { background: var(--accent-dark); transform: scale(.985); }
+.contact-wa-btn svg { width: 20px; height: 20px; }
+
+.contact-hours {
+  text-align: center; font-size: 12.5px; color: var(--muted);
+  margin-top: 12px; line-height: 1.7;
+}
+
+.contact-map {
+  width: 100%; height: 280px; overflow: hidden; position: relative;
+  border-top: 3px solid var(--accent);
+}
+.contact-map iframe {
+  width: 100%; height: 100%; border: 0;
+  filter: grayscale(20%) sepia(10%);
+}
+.map-label {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--dark); color: #fff;
+  font-size: 12px; font-weight: 500; padding: 8px 18px;
+  border-radius: 40px; white-space: nowrap;
+  display: flex; align-items: center; gap: 7px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.28);
+  z-index: 2; pointer-events: none;
+}
+.map-label svg { width: 13px; height: 13px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+#footer { background: var(--dark); padding: 44px 24px 36px; }
+.ft-logo { font-family: var(--font-display); font-size: 24px; font-weight: 300; color: #fff; }
+.ft-tag  { font-size: 13px; color: rgba(255,255,255,.4); margin-top: 4px; }
+.ft-div  { width: 100%; height: 1px; background: rgba(255,255,255,.1); margin: 22px 0; }
+.ft-links { display: flex; flex-direction: column; gap: 11px; }
+.ft-row  { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: rgba(255,255,255,.6); }
+.ft-row a { color: rgba(255,255,255,.6); }
+.ft-row a:active { color: var(--accent); }
+.ft-ico  { width: 15px; height: 15px; flex-shrink: 0; opacity: .48; }
+.ft-bot  { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.07); font-size: 11.5px; color: rgba(255,255,255,.28); line-height: 1.7; }
+.ft-credit { color: rgba(255,255,255,.2); font-size: 11px; margin-top: 3px; }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <span class="hdr-logo">Glow Studio</span>
+  <a class="hdr-btn" href="#" id="hdr-wa" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.528 5.845L0 24l6.337-1.506A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.652-.493-5.184-1.357l-.372-.215-3.762.894.944-3.666-.237-.386A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Booking Sekarang
+  </a>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <img
+    class="hero-photo"
+    src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=860&q=80&auto=format&fit=crop"
+    alt="Interior salon Glow Studio"
+    loading="eager"
+  >
+  <div class="hero-overlay"></div>
+  <div class="hero-body">
+    <div class="hero-eyebrow a1">
+      <div class="eyebrow">Salon Premium Jakarta</div>
+    </div>
+    <h1 class="hero-h1 a2">Cantik itu<br><em>Investasi.</em></h1>
+    <p class="hero-sub a3">Treatment profesional, hasil nyata, suasana tenang — di Kemang, Jakarta Selatan.</p>
+    <div class="trust-row a4">
+      <span class="trust-pill">★ 4.9 Rating</span>
+      <span class="trust-pill">500+ Klien</span>
+      <span class="trust-pill">Buka 7 Hari</span>
+    </div>
+    <div class="hero-btns a5">
+      <a class="btn-gold" href="#" id="hero-wa" target="_blank" rel="noopener noreferrer">
+        <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.528 5.845L0 24l6.337-1.506A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.652-.493-5.184-1.357l-.372-.215-3.762.894.944-3.666-.237-.386A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Booking via WhatsApp
+      </a>
+      <a class="btn-ghost" href="#services">Lihat Layanan ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-hdr reveal">
+    <div class="eyebrow">Layanan Kami</div>
+    <h2 class="section-h">Temukan treatment<br>yang tepat.</h2>
+    <p class="section-p">Semua layanan oleh terapis bersertifikat dengan produk pilihan.</p>
+  </div>
+  <div class="svc-tabs" id="svc-tabs"></div>
+  <div class="svc-scroll-track" id="svc-track"></div>
+  <div class="svc-dots" id="svc-dots"></div>
+</section>
+
+<!-- WHY US -->
+<section id="why-us">
+  <div class="why-top reveal">
+    <div class="why-eyebrow eyebrow">Keunggulan Kami</div>
+    <div style="position:relative; padding-right: 118px; margin-top: 13px;">
+      <h2 class="why-h2">Kenapa<br>Pilih<br><span>Glow Studio?</span></h2>
+      <img
+        class="why-deco"
+        src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=300&q=75&auto=format&fit=crop&crop=center"
+        alt="" aria-hidden="true"
+      >
+    </div>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-item reveal d1">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="why-ititle">Terapis Bersertifikat</div>
+      <div class="why-idesc">Sertifikasi resmi &amp; 3+ tahun pengalaman</div>
+    </div>
+    <div class="why-item reveal d2">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div class="why-ititle">Produk Premium</div>
+      <div class="why-idesc">Imported pilihan, aman &amp; teruji klinis</div>
+    </div>
+    <div class="why-item reveal d3">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+      <div class="why-ititle">Booking Mudah</div>
+      <div class="why-idesc">Chat WA, konfirmasi instan</div>
+    </div>
+    <div class="why-item reveal d1">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      <div class="why-ititle">Tempat Nyaman</div>
+      <div class="why-idesc">Suasana tenang, bersih &amp; elegan</div>
+    </div>
+    <div class="why-item reveal d2">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="why-ititle">Tepat Waktu</div>
+      <div class="why-idesc">Jadwal teratur, tanpa antre lama</div>
+    </div>
+    <div class="why-item reveal d3">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="why-ititle">500+ Klien Puas</div>
+      <div class="why-idesc">Dipercaya ratusan pelanggan setia</div>
+    </div>
+  </div>
+
+  <!-- TASK 2: Redesigned rating bar — earthy luxury -->
+  <div class="why-bar reveal" id="why-bar">
+    <div class="why-bar-topbar"></div>
+
+    <!-- Source label -->
+    <div class="why-bar-label">
+      <div class="why-bar-label-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <span class="why-bar-label-text">Verified Google Reviews</span>
+    </div>
+
+    <!-- Main row -->
+    <div class="why-bar-inner">
+      <div class="why-num-wrap">
+        <span class="why-num">4.9</span>
+        <span class="why-num-sub">out of 5</span>
+        <div class="why-stars-row">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+      </div>
+
+      <div class="why-divider"></div>
+
+      <div class="why-quote-wrap">
+        <span class="why-open-quote">"</span>
+        <div class="why-quote">Salon terbaik dengan pelayanan yang benar-benar terasa personal.</div>
+        <div class="why-quote-underline" id="why-underline"></div>
+        <div class="why-quote-sig">
+          <span class="why-quote-sig-line"></span>
+          <span class="why-quote-sig-text">500+ ulasan verified</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Corner ornament -->
+    <svg class="why-bar-ornament" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="16" stroke="#9B7A42" stroke-width="1"/>
+      <circle cx="20" cy="20" r="10" stroke="#9B7A42" stroke-width="1"/>
+      <circle cx="20" cy="20" r="4" stroke="#9B7A42" stroke-width="1"/>
+    </svg>
+
+    <!-- Bottom stat strip -->
+    <div class="why-bar-footer">
+      <div class="why-bar-stat">
+        <span class="why-bar-stat-num">500+</span>
+        <span class="why-bar-stat-lbl">Ulasan</span>
+      </div>
+      <div class="why-bar-stat">
+        <span class="why-bar-stat-num">3 Thn</span>
+        <span class="why-bar-stat-lbl">Berdiri</span>
+      </div>
+      <div class="why-bar-stat">
+        <span class="why-bar-stat-num">98%</span>
+        <span class="why-bar-stat-lbl">Puas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-hdr reveal">
+    <div class="eyebrow">Testimoni</div>
+    <h2 class="section-h">Kata mereka<br>tentang kami.</h2>
+  </div>
+  <div class="testi-track" id="testi-track"></div>
+  <div class="testi-dots"  id="testi-dots"></div>
+</section>
+
+<!-- CONTACT — TASK 1: left-aligned -->
+<section id="contact">
+  <div class="contact-top reveal">
+    <div class="eyebrow contact-eyebrow">Hubungi Kami</div>
+    <h2 class="contact-h2">Get in <span>Touch</span></h2>
+    <p class="contact-p">Booking sekarang dan dapatkan konsultasi gratis sebelum treatment. Kami siap melayani kamu!</p>
+
+    <div class="contact-info">
+      <!-- Row 1: Lokasi -->
+      <div class="contact-info-row">
+        <div class="contact-info-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="none"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <span class="contact-info-label">Lokasi</span>
+          <span class="contact-info-value"><a href="https://maps.google.com/?q=Kemang+Jakarta" target="_blank" rel="noopener noreferrer">Kemang, Jakarta Selatan</a></span>
+        </div>
+      </div>
+
+      <!-- Row 2: Instagram -->
+      <div class="contact-info-row">
+        <div class="contact-info-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="#9B7A42"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <span class="contact-info-label">Instagram</span>
+          <span class="contact-info-value"><a href="https://instagram.com/glowstudio.jkt" target="_blank" rel="noopener noreferrer">@glowstudio.jkt</a></span>
+        </div>
+      </div>
+
+      <!-- Row 3: Jam Operasional -->
+      <div class="contact-info-row">
+        <div class="contact-info-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <span class="contact-info-label">Jam Operasional</span>
+          <span class="contact-info-value">Sen–Sab: 09.00–20.00 &nbsp;|&nbsp; Min: 10.00–18.00</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="contact-wa-btn reveal d2" href="#" id="contact-wa" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.528 5.845L0 24l6.337-1.506A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.652-.493-5.184-1.357l-.372-.215-3.762.894.944-3.666-.237-.386A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Chat WhatsApp Sekarang
+    </a>
+  </div>
+
+  <div class="contact-map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d106.8185!3d-6.2611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e0cf03ba45%3A0x29c0e5e9090e7be7!2sKemang%2C%20Ps.%20Minggu%2C%20South%20Jakarta%20City%2C%20Jakarta!5e0!3m2!1sen!2sid!4v1712000000000!5m2!1sen!2sid"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Lokasi Glow Studio"
+    ></iframe>
+    <div class="map-label">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Kemang, Jakarta Selatan
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="ft-logo">Glow Studio</div>
+  <div class="ft-tag">Tampil Cantik, Terasa Nyaman</div>
+  <div class="ft-div"></div>
+  <div class="ft-links">
+    <div class="ft-row">
+      <svg class="ft-ico" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Kemang, Jakarta Selatan
+    </div>
+    <div class="ft-row">
+      <svg class="ft-ico" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white"/></svg>
+      <a href="https://instagram.com/glowstudio.jkt" target="_blank" rel="noopener noreferrer">@glowstudio.jkt</a>
+    </div>
+    <div class="ft-row">
+      <svg class="ft-ico" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <a href="https://maps.google.com/?q=Kemang+Jakarta" target="_blank" rel="noopener noreferrer">Lihat di Google Maps →</a>
+    </div>
+  </div>
+  <div class="ft-bot">
+    © 2025 Glow Studio. All rights reserved.
+    <div class="ft-credit">Dibuat oleh Keyzan, Vyntro Studio</div>
+  </div>
+</footer>
+
+<script>
+var CLIENT = {
+  salonName: 'Glow Studio',
+  wa:        '6281234567890',
+  waMsg:     'Halo, saya ingin booking treatment di Glow Studio \uD83C\uDF3F',
+};
+
+var SERVICES = [
+  { name:'Haircut & Styling',  dur:'45 menit',     price:'Mulai Rp 75.000',  cat:'Rambut', img:'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=300&q=70&auto=format&fit=crop' },
+  { name:'Hair Treatment',     dur:'60 menit',     price:'Mulai Rp 120.000', cat:'Rambut', img:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=300&q=70&auto=format&fit=crop' },
+  { name:'Creambath',          dur:'75 menit',     price:'Mulai Rp 95.000',  cat:'Rambut', img:'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=300&q=70&auto=format&fit=crop' },
+  { name:'Keratin Treatment',  dur:'90–120 menit', price:'Mulai Rp 250.000', cat:'Rambut', img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=300&q=70&auto=format&fit=crop' },
+  { name:'Nail Care',          dur:'60 menit',     price:'Mulai Rp 85.000',  cat:'Kuku',  img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=300&q=70&auto=format&fit=crop' },
+  { name:'Nail Art',           dur:'45–90 menit',  price:'Mulai Rp 65.000',  cat:'Kuku',  img:'https://images.unsplash.com/photo-1604902396830-aca29e19b067?w=300&q=70&auto=format&fit=crop' },
+  { name:'Facial Treatment',   dur:'60 menit',     price:'Mulai Rp 150.000', cat:'Wajah', img:'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=300&q=70&auto=format&fit=crop' },
+  { name:'Eyelash Extension',  dur:'90 menit',     price:'Mulai Rp 175.000', cat:'Wajah', img:'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=300&q=70&auto=format&fit=crop' },
+  { name:'Eyebrow Shaping',    dur:'30 menit',     price:'Mulai Rp 45.000',  cat:'Wajah', img:'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=300&q=70&auto=format&fit=crop' },
+  { name:'Full Body Massage',  dur:'60–90 menit',  price:'Mulai Rp 200.000', cat:'Tubuh', img:'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=300&q=70&auto=format&fit=crop' },
+];
+
+var TESTIMONIALS = [
+  { quote:'Hasilnya melebihi ekspektasi. Rambut saya jauh lebih sehat setelah creambath di sini.',         name:'Sari Wulandari', location:'Jakarta Selatan',   photo:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=70&auto=format&fit=crop&crop=face' },
+  { quote:'Pelayanannya ramah banget, tempatnya nyaman. Sudah 6 bulan jadi pelanggan setia!',             name:'Rina Maharani',  location:'Kemang, Jakarta',    photo:'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=70&auto=format&fit=crop&crop=face' },
+  { quote:'Nail care-nya rapi dan tahan lama. Cocok untuk tampil profesional di kantor.',                 name:'Dea Kusuma',     location:'Sudirman, Jakarta',  photo:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=70&auto=format&fit=crop&crop=face' },
+  { quote:'Facial treatment-nya bikin kulit glowing. Terapis-nya juga explain produk dengan detail.',     name:'Mega Pratiwi',   location:'Menteng, Jakarta',   photo:'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=80&q=70&auto=format&fit=crop&crop=face' },
+  { quote:'Eyelash extension-nya natural banget. Banyak yang compliment. Pasti balik lagi!',             name:'Lia Santoso',    location:'Kebayoran, Jakarta', photo:'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&q=70&auto=format&fit=crop&crop=face' },
+];
+
+function waUrl(label) {
+  var msg = label
+    ? 'Halo, saya ingin booking ' + label + ' di ' + CLIENT.salonName + ' \uD83C\uDF3F'
+    : CLIENT.waMsg;
+  return 'https://wa.me/' + CLIENT.wa + '?text=' + encodeURIComponent(msg);
+}
+
+document.getElementById('hdr-wa').href     = waUrl();
+document.getElementById('hero-wa').href    = waUrl();
+document.getElementById('contact-wa').href = waUrl();
+
+/* ---- Services ---- */
+var cats = ['Semua'];
+SERVICES.forEach(function(s) { if (cats.indexOf(s.cat) === -1) cats.push(s.cat); });
+
+var tabsEl  = document.getElementById('svc-tabs');
+var trackEl = document.getElementById('svc-track');
+var dotsEl2 = document.getElementById('svc-dots');
+var activeCat = 'Semua';
+
+function buildCards(cat) {
+  trackEl.innerHTML = '';
+  dotsEl2.innerHTML = '';
+  var filtered = cat === 'Semua' ? SERVICES : SERVICES.filter(function(s){ return s.cat === cat; });
+
+  filtered.forEach(function(s, i) {
+    var card = document.createElement('div');
+    card.className = 'svc-card';
+    card.innerHTML =
+      '<div class="svc-card-img"><img src="' + s.img + '" alt="' + s.name + '" loading="lazy"></div>' +
+      '<div class="svc-card-body">' +
+        '<div class="svc-card-name">' + s.name + '</div>' +
+        '<div class="svc-card-dur">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+          s.dur +
+        '</div>' +
+        '<div class="svc-card-price">' + s.price + '</div>' +
+        '<a class="svc-card-btn" href="' + waUrl(s.name) + '" target="_blank" rel="noopener noreferrer">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.528 5.845L0 24l6.337-1.506A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.652-.493-5.184-1.357l-.372-.215-3.762.894.944-3.666-.237-.386A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>' +
+          'Book Now' +
+        '</a>' +
+      '</div>';
+    trackEl.appendChild(card);
+    setTimeout(function(c){ c.classList.add('in'); }, 60 + i * 60, card);
+
+    var dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', function() {
+      var cw = (trackEl.querySelector('.svc-card').offsetWidth || 220) + 14;
+      trackEl.scrollTo({ left: i * cw, behavior: 'smooth' });
+    });
+    dotsEl2.appendChild(dot);
+  });
+
+  trackEl.onscroll = function() {
+    var dots = dotsEl2.querySelectorAll('.dot');
+    var cw   = (trackEl.querySelector('.svc-card').offsetWidth || 220) + 14;
+    var idx  = Math.round(trackEl.scrollLeft / cw);
+    dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
+  };
+}
+
+cats.forEach(function(cat) {
+  var tab = document.createElement('div');
+  tab.className = 'svc-tab' + (cat === 'Semua' ? ' active' : '');
+  tab.textContent = cat;
+  tab.addEventListener('click', function() {
+    activeCat = cat;
+    tabsEl.querySelectorAll('.svc-tab').forEach(function(t){ t.classList.remove('active'); });
+    tab.classList.add('active');
+    buildCards(cat);
+    trackEl.scrollTo({ left: 0, behavior: 'smooth' });
+  });
+  tabsEl.appendChild(tab);
+});
+buildCards('Semua');
+
+/* ---- Testimonials ---- */
+var tTrack = document.getElementById('testi-track');
+var tDots  = document.getElementById('testi-dots');
+
+TESTIMONIALS.forEach(function(t, i) {
+  var card = document.createElement('div');
+  card.className = 'testi-card';
+  card.innerHTML =
+    '<div class="testi-stars">★★★★★</div>' +
+    '<p class="testi-quote">\u201C' + t.quote + '\u201D</p>' +
+    '<div class="testi-meta">' +
+      '<div class="testi-photo"><img src="' + t.photo + '" alt="' + t.name + '" loading="lazy"></div>' +
+      '<div><div class="testi-name">' + t.name + '</div><div class="testi-loc">' + t.location + '</div></div>' +
+    '</div>';
+  tTrack.appendChild(card);
+
+  var dot = document.createElement('div');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.addEventListener('click', function() {
+    var cw = (tTrack.querySelector('.testi-card').offsetWidth || 272) + 13;
+    tTrack.scrollTo({ left: i * cw, behavior: 'smooth' });
+  });
+  tDots.appendChild(dot);
+});
+
+tTrack.addEventListener('scroll', function() {
+  var dots = tDots.querySelectorAll('.dot');
+  var cw   = (tTrack.querySelector('.testi-card').offsetWidth || 272) + 13;
+  var idx  = Math.round(tTrack.scrollLeft / cw);
+  dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
+}, { passive: true });
+
+/* ---- Scroll reveal + underline trigger ---- */
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      /* Trigger underline animation when why-bar becomes visible */
+      if (e.target.id === 'why-bar') {
+        var ul = document.getElementById('why-underline');
+        if (ul) ul.style.width = '70%';
+      }
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.10 });
+document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+</script>
+</body>
+</html>
